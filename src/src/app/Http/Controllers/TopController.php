@@ -8,7 +8,7 @@ class TopController extends Controller
 {
     public function index()
     {
-        $products = Product::all(); // すべての商品を取得
+        $products = Product::all(); 
         return view('top', compact('products'));
     }
 }
