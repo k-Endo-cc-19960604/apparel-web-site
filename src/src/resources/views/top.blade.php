@@ -17,14 +17,12 @@
         </div>
     </header>
 
-    <!-- メインコンテンツ -->
     <main class="max-w-6xl mx-auto p-8">
         <h2 class="text-3xl font-semibold mb-4">Welcome to E A S</h2>
         <p class="text-gray-700 mb-6">
             最新のファッションアイテムをチェックして、あなたにぴったりのスタイルを見つけましょう。
         </p>
 
-       <!-- 商品一覧 -->
 <div class="grid grid-cols-3 gap-6">
     @forelse($products as $product)
         <div class="bg-white p-4 rounded shadow">

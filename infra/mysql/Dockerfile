@@ -1,2 +1,2 @@
-FROM mysql:8.0
+FROM mysql:8.2
 COPY ./my.cnf /etc/mysql/conf.d/my.cnf
