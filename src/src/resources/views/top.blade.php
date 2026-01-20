@@ -33,19 +33,26 @@
 
     <!-- メインコンテンツ -->
     <main class="max-w-6xl mx-auto p-8">   
-        <h2 class="text-3xl font-semibold mb-4">Welcome to E A S</h2>                
-        <p class="text-gray-700 mb-6">                                               
+        <h2 class="text-3xl font-semibold mb-4">Welcome to E A S</h2>
+        <a href="{{ route('products.index') }}"class="text-gray-700 underline">▶ 商品一覧</a> 
+                
+        <p class="text-gray-700 mb-6"> 
+        <br>                                               
             最新のファッションアイテムをチェックして、あなたにぴったりのスタイルを見つけましょう。
         </p>
 
        <!-- 商品一覧 -->
 <div class="grid grid-cols-3 gap-6">
     @forelse($products as $product)
-        <div class="bg-white p-4 rounded shadow">
-            <img src="{{ asset($product->image_path ?? 'images/default.jpg') }}" alt="{{ $product->name ?? '商品名なし' }}" class="mb-2">
-            <h3 class="font-bold text-lg">{{ $product->name ?? '商品名なし' }}</h3>
-            <p class="text-gray-600">¥{{ number_format($product->price ?? 0) }}</p>
-        </div>
+    <div class="bg-white p-4 rounded shadow">
+        <a href="{{ route('products.show', $product) }}">
+            <img src="{{ asset($product->image_path ?? 'images/default.jpg') }}" 
+                 alt="{{ $product->name ?? '商品名なし' }}" 
+                 class="mb-2 w-full h-48 object-cover">
+        </a>
+        <h3 class="font-bold text-lg">{{ $product->name ?? '商品名なし' }}</h3>
+        <p class="text-gray-600">¥{{ number_format($product->price ?? 0) }}</p>
+    </div>
     @empty
         <p>商品が登録されていません。</p>
     @endforelse

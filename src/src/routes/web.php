@@ -17,6 +17,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -94,3 +95,12 @@ Route::get('/notification/settings', [NotificationController::class, 'settings']
 Route::post('/notification/settings', [NotificationController::class, 'update'])
     ->middleware('auth')
     ->name('notification.update');
+
+// 商品一覧ページ
+Route::get('/products',[ProductController::class,'index'])
+    ->name('products.index');
+
+// 商品詳細ページ
+Route::get('/products/{product}', [ProductController::class, 'show'])
+    ->name('products.show');    
+
