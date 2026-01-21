@@ -18,10 +18,7 @@
     <p class="text-gray-700 mb-4"><strong>価格:</strong> ¥{{ number_format($product->price) }}</p>
     <p class="text-gray-700 mb-4"><strong>商品説明:</strong> {{ $product->description ?? 'なし' }}</p>
 
-    <button onclick="location.href='{{ route('products.index') }}'" 
-            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-        商品一覧に戻る
-    </button>
+    <a href="{{ route('top') }}"class="inline-block bg-black text-white px-4 py-2 rounded hover:bg-gray-800">トップページへ戻る</a>
 </div>
 
 </body>

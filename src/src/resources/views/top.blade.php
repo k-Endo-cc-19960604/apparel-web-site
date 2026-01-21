@@ -7,6 +7,8 @@
    
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
+<!-- ================= ヘッダー ================= -->
 <body class="bg-gray-100 font-sans">
     <header class="bg-white shadow p-4 flex justify-between items-center">
         <h3 class="text-2xl font-bold text-gray-800"><strong>E A S</strong></h3>
@@ -31,15 +33,27 @@
         </div>
     </header>
 
-    <!-- メインコンテンツ -->
-    <main class="max-w-6xl mx-auto p-8">   
+    <!-- ================= メイン ================= -->
+    <main class="max-w-6xl mx-auto p-8 space-y-12"> 
+          <!-- 検索バー -->
+           <form action="{{ route('products.index') }}" method="GET">
+           <input type="text" name="keyword" placeholder="商品名・カテゴリで検索" class="w-full border rounded px-4 py-3">
+           </form>
+
+          <!-- カテゴリ -->
+    <section class="flex justify-center space-x-6">
+        <a href="{{ route('products.index', ['gender' => 'mens']) }}"
+           class="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700 transition">メンズ</a>
+        <a href="{{ route('products.index', ['gender' => 'ladies']) }}"
+           class="px-6 py-3 bg-red-600 text-white rounded hover:bg-red-700 transition">レディース</a>
+        <a href="{{ route('products.index', ['gender' => 'kids']) }}"
+           class="px-6 py-3 bg-yellow-400 text-black rounded hover:bg-yellow-500 transition">キッズ</a>
+    </section>
+
         <h2 class="text-3xl font-semibold mb-4">Welcome to E A S</h2>
         <a href="{{ route('products.index') }}"class="text-gray-700 underline">▶ 商品一覧</a> 
                 
-        <p class="text-gray-700 mb-6"> 
-        <br>                                               
-            最新のファッションアイテムをチェックして、あなたにぴったりのスタイルを見つけましょう。
-        </p>
+        <p class="text-gray-700 mb-6">最新のファッションアイテムをチェックして、あなたにぴったりのスタイルを見つけましょう。</p>
 
        <!-- 商品一覧 -->
 <div class="grid grid-cols-3 gap-6">
@@ -51,19 +65,30 @@
                  class="mb-2 w-full h-48 object-cover">
         </a>
         <h3 class="font-bold text-lg">{{ $product->name ?? '商品名なし' }}</h3>
-        <p class="text-gray-600">¥{{ number_format($product->price ?? 0) }}</p>
+        <br>
+        <!-- スライダー（簡易） -->
+        <section>
+            <a href="{{ route('products.index') }}" class="min-w-[400px]">
+                <img src="/images/slider/Winter.Fashion.jpg" class="rounded h-56 w-full object-cover">
+                 <p class="text-center font-bold mt-2">新着アイテム</p>
+　　　　　　　</a>
+
+            <a href="{{ route('products.index', ['type' => 'sale']) }}" class="min-w-[400px]">
+                <img src="/images/slider/Sale.jpg" class="rounded h-56 w-full object-cover">
+                <p class="text-center font-bold mt-2">セール開催中</p>
+            </a>
+        </section>    
     </div>
+
     @empty
         <p>商品が登録されていません。</p>
     @endforelse
 </div>
+    </main> 
 
-</div>
-
-    </main>
-
+   <!-- ================= フッター ================= -->
     <footer class="bg-gray-200 text-center p-4 mt-8">
-        &copy; E A S
+        &copy;  E A S
     </footer>
 
 </body>

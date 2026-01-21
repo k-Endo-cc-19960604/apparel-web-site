@@ -71,7 +71,7 @@ Route::put('/profile/update', [ProfileController::class, 'update'])
     ->name('profile.update');
 
 
-// 注文履歴一覧
+ // 注文履歴一覧
 Route::get('/orders', [OrdersController::class, 'index'])
     ->middleware('auth')
     ->name('orders.index');
