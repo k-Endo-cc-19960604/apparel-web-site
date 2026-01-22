@@ -8,50 +8,93 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-  public function index(Request $request)
+    public function index(Request $request)
     {
-     // カテゴリ一覧（セレクトボックス用）
-     $categories=Category::all();
+        // カテゴリ一覧（セレクトボックス用）
+        $categories = Category::all();
 
-     // 商品一覧クエリ
-     $query=Product::query();
+        // 商品一覧クエリ
+        $query = Product::query();
 
-     // キーワード検索
-      if($request->filled('keyword')) {
-       $query->where('name','like','%'.$request->keyword . '%');
-       }
+        // キーワード検索
+        if ($request->filled('keyword')) {
+            $query->where('name', 'like', '%' . $request->keyword . '%');
+        }
 
-     // カテゴリ検索（string）
-      if($request->filled('category')){
-       $query->where('category',$request->category);
-       }
+        // カテゴリ検索
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
 
-      // カテゴリ検索（メンズ、レディース、キッズ）
-      if($request->filled('gender')) {
+        // 性別検索
+        if ($request->filled('gender')) {
+            if ($request->gender === 'mens') {
+                $query->where('gender', 'mens');
+            } elseif ($request->gender === 'ladies') {
+                $query->where('image_path', 'images/gender/ladies/woman_onepiece.jpg');
+            } elseif ($request->gender === 'kids') {
+                $query->where('image_path', 'images/gender/kids/kids_tshirt.jpg');
+            }
+        }
 
-          $genderMap = [
-        'mens'   => 'mens',
-        'ladies' => 'ladies',
-        'kids'   => 'kids',
-    ];
+        // ページネーション
+        $products = $query->paginate(10);
 
-    if (isset($genderMap[$request->gender])) {
-        $query->where(function ($q) use ($genderMap, $request) {
-            $q->where('gender', $genderMap[$request->gender])
-              ->orWhereNull('gender'); // 共通商品も表示
-        });
-    }
-    }
-
-      // ページネーション
-      $products=$query->paginate(10);
-
-   return view('products.index',compact('products','categories'));
-
+        return view('products.index', compact('products', 'categories'));
     }
 
     public function show(Product $product)
-{
-    return view('products.show', compact('product'));
-}
+    {
+        return view('products.show', compact('product'));
+    }
+
+    public function create()
+    {
+        return view('products.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'price' => 'required|integer',
+        ]);
+
+        Product::create([
+            'name'           => $request->name,
+            'price'          => $request->price,
+            'category'       => $request->category,
+            'stock_quantity' => $request->stock_quantity ?? 0,
+            'image_path'     => $request->image_path,
+            'gender'         => $request->gender ?? null,
+        ]);
+
+        return redirect()->route('products.index')
+                         ->with('success', '商品を登録しました');
+    }
+
+    public function edit(Product $product)
+    {
+        return view('products.edit', compact('product'));
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'price' => 'required|integer',
+        ]);
+
+        $product->update($request->only([
+            'name',
+            'price',
+            'category',
+            'stock_quantity',
+            'image_path',
+            'gender',
+        ]));
+
+        return redirect()->route('products.show', $product)
+                         ->with('success', '商品を更新しました');
+    }
 }

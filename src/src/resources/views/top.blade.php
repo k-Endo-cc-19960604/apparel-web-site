@@ -53,9 +53,19 @@
         <h2 class="text-3xl font-semibold mb-4">Welcome to E A S</h2>
         <a href="{{ route('products.index') }}"class="text-gray-700 underline">▶ 商品一覧</a> 
                 
-        <p class="text-gray-700 mb-6">最新のファッションアイテムをチェックして、あなたにぴったりのスタイルを見つけましょう。</p>
+        <p class="text-gray-700 mb-6">●最新のファッションアイテムをチェックして、あなたにぴったりのスタイルを見つけましょう。</p>
+
+        <!-- スライダー（簡易） -->
+        <section class="flex justify-center gap-8">
+          <img src="/images/slider/Winter.Fashion.jpg" 
+              class="rounded object-cover h-[270px] w-[380px] md:h-[320px] md:w-[420px]">
+          <img src="/images/slider/Sale.jpg" 
+              class="rounded object-cover h-[270px] w-[380px] md:h-[320px] md:w-[420px]">
+        </section>
+
 
        <!-- 商品一覧 -->
+        <P>●お好みの商品をクリックして詳細画面へ移行できます。<P>
 <div class="grid grid-cols-3 gap-6">
     @forelse($products as $product)
     <div class="bg-white p-4 rounded shadow">
@@ -65,19 +75,6 @@
                  class="mb-2 w-full h-48 object-cover">
         </a>
         <h3 class="font-bold text-lg">{{ $product->name ?? '商品名なし' }}</h3>
-        <br>
-        <!-- スライダー（簡易） -->
-        <section>
-            <a href="{{ route('products.index') }}" class="min-w-[400px]">
-                <img src="/images/slider/Winter.Fashion.jpg" class="rounded h-56 w-full object-cover">
-                 <p class="text-center font-bold mt-2">新着アイテム</p>
-　　　　　　　</a>
-
-            <a href="{{ route('products.index', ['type' => 'sale']) }}" class="min-w-[400px]">
-                <img src="/images/slider/Sale.jpg" class="rounded h-56 w-full object-cover">
-                <p class="text-center font-bold mt-2">セール開催中</p>
-            </a>
-        </section>    
     </div>
 
     @empty

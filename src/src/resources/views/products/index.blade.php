@@ -17,25 +17,12 @@
     </div>
 
     <div>
-      <br>
-     <label>カテゴリ:</label>
-     <select name="category" class="w-50 border rounded px-3 py-2">
-        <option value="">選択してください</option>
-        @foreach($categories as $category)
-          <option value="{{$category->name}}" @selected(request('category')==$category->name)>
-            {{$category->name}}
-          </option> 
-        @endforeach
-      </select>
-    </div>  
-    
-    <div>
     <br>
-    <label>性別:</label>
+    <label>カテゴリ:</label>
     <select name="gender" class="w-50 border rounded px-3 py-2">
      <option value="">選択してください</option>
-     <option value="man" @selected(request('gender')=='man')>メンズ</option>
-     <option value="woman" @selected(request('gender')=='woman')>レディース</option>
+     <option value="mens" @selected(request('gender')=='mens')>メンズ</option>
+     <option value="ladies" @selected(request('gender')=='ladies')>レディース</option>
      <option value="kids" @selected(request('gender')=='kids')>キッズ</option>
     </select>
     </div> 
@@ -57,7 +44,27 @@
         <a href="{{ route('products.show', $product) }}">
          <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="w-40 h-40 object-cover rounded">
         </a>
+        {{-- 在庫状況 --}}
+        @if ($product->stock_quantity > 0)
+            <p class="text-green-600">在庫あり：{{ $product->stock_quantity }} 個</p>
+        @else
+            <p class="text-gray-500">在庫なし</p>
+        @endif
+
+        {{-- カート追加ボタン --}}
+        @if ($product->stock_quantity > 0)
+            <button type="submit" 
+                    class="mt-2 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
+                カートに追加
+            </button>
+        @else
+            <button type="button" 
+                    class="mt-2 px-4 py-2 bg-gray-400 text-white rounded cursor-not-allowed" disabled>
+                カートに追加不可
+            </button>
+        @endif
      </li> @endforeach 
+    <br>
    </ul>
   @else 
     <p>商品がありません</p>

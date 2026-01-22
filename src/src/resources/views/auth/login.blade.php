@@ -23,17 +23,12 @@
             </button>
         </form>
         <a href="{{ route('top') }}" class="w-full bg-blue-500 text-white p-2 mt-4 rounded block text-center hover:bg-blue-600">
-    戻る
-　　　　　</a>
-
-
+         戻る
+        </a>
         <p class="mt-4 text-center text-gray-600">
             アカウントをお持ちでない方は
             <a href="{{ route('register') }}" class="text-green-500 hover:underline">新規登録</a>
         </p>
     </div>
-
-   
-
 </body>
 </html>

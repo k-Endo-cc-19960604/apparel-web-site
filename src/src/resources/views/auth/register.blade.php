@@ -30,8 +30,8 @@
                 登録
             </button>
             <a href="{{ route('top') }}" class="w-full bg-blue-500 text-white p-2 mt-4 rounded block text-center hover:bg-blue-600">
-    戻る
-　　　　　</a>
+             戻る
+            </a>
         </form>
 
         <p class="mt-4 text-center text-gray-600">
@@ -39,6 +39,5 @@
             <a href="{{ route('login') }}" class="text-blue-500 hover:underline">ログイン</a>
         </p>
     </div>
-
 </body>
 </html>

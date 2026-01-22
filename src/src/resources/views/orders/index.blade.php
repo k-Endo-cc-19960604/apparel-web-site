@@ -22,7 +22,6 @@
         </ul>
     @endif
 </div>
-    
 <button type="button" onclick="location.href='/'">戻る</button>
 </body>
 </html>     

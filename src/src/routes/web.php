@@ -104,3 +104,5 @@ Route::get('/products',[ProductController::class,'index'])
 Route::get('/products/{product}', [ProductController::class, 'show'])
     ->name('products.show');    
 
+// 商品関連（一覧・詳細・登録・更新）
+Route::resource('products', ProductController::class);
