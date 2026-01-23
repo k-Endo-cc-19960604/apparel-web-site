@@ -18,6 +18,8 @@ use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -96,13 +98,14 @@ Route::post('/notification/settings', [NotificationController::class, 'update'])
     ->middleware('auth')
     ->name('notification.update');
 
-// 商品一覧ページ
-Route::get('/products',[ProductController::class,'index'])
-    ->name('products.index');
-
-// 商品詳細ページ
-Route::get('/products/{product}', [ProductController::class, 'show'])
-    ->name('products.show');    
 
 // 商品関連（一覧・詳細・登録・更新）
-Route::resource('products', ProductController::class);
+Route::resource('products', ProductController::class)
+->only(['index','show']);
+
+
+Route::get('/cart',[CartController::class,'index'])->name('cart.index');
+Route::post('/cart/add/{product}',[CartController::class,'add'])->name('cart.add');
+Route::post('/cart/update/{product}',[CartController::class,'update'])->name('cart.update');
+Route::post('/cart/remove/{product}',[CartController::class,'remove'])->name('cart.remove');
+

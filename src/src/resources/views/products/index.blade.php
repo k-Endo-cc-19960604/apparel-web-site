@@ -6,6 +6,18 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
+
+@php
+    $cartCount = count(session('cart', []));
+@endphp
+
+<div class="flex justify-end mb-4">
+    <a href="{{ route('cart.index') }}"
+       class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+        🛒 カートを見る（{{ $cartCount }}）
+    </a>
+</div>
+
     
 {{-- 検索・カテゴリ --}}
 <form method="GET" action="{{ route('products.index')}}">
@@ -29,46 +41,60 @@
 
     <div>
       <br>
+      <label>並び替え:</label>
+      <select name="sort" class="w-50 border rounded px-3 py-2">
+        <option value="new" @selected(request('sort')=='new')>新着順</option>
+        <option value="price_asc" @selected(request('sort')=='price_asc')>価格の安い順</option>
+        <option value="price_desc" @selected(request('sort')=='price_desc')>価格の高い順</option>
+      </select>
+    </div>
+
+    <div>
+      <br>
       <button type="submit"class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-30">検索</button>
     </div>
       <br>
 </form>
 
 {{-- 商品一覧 --}}
- @if ($products->count())
-  <ul>
+@if ($products->count())
+  <div class="grid grid-cols-6 gap-4">
      @foreach ($products as $product) 
-     <li> 
-        <p>商品名：{{ $product->name }}</p> 
-        <p>価格：¥{{ number_format($product->price) }}</p>
+     <div class="p-4 bg-white rounded shadow flex flex-col items-center">
         <a href="{{ route('products.show', $product) }}">
-         <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="w-40 h-40 object-cover rounded">
+          <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="w-40 h-40 object-cover rounded mb-2">
         </a>
+        <p class="font-semibold text-center">{{ $product->name }}</p>
+        <p class="text-gray-700 text-center">¥{{ number_format($product->price) }}</p>
+
         {{-- 在庫状況 --}}
         @if ($product->stock_quantity > 0)
-            <p class="text-green-600">在庫あり：{{ $product->stock_quantity }} 個</p>
+            <p class="text-green-600 text-center">在庫あり：{{ $product->stock_quantity }} 個</p>
         @else
-            <p class="text-gray-500">在庫なし</p>
+            <p class="text-gray-500 text-center">在庫なし</p>
         @endif
 
         {{-- カート追加ボタン --}}
         @if ($product->stock_quantity > 0)
+        <form method="POST" action="{{route('cart.add',$product) }}" class="mt-2">
+            @csrf
             <button type="submit" 
                     class="mt-2 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
                 カートに追加
             </button>
+        </form>
         @else
             <button type="button" 
                     class="mt-2 px-4 py-2 bg-gray-400 text-white rounded cursor-not-allowed" disabled>
                 カートに追加不可
             </button>
         @endif
-     </li> @endforeach 
-    <br>
-   </ul>
-  @else 
-    <p>商品がありません</p>
-  @endif
+     </div> 
+     @endforeach 
+  </div>
+@else 
+  <p>商品がありません</p>
+@endif
 
 
 {{-- ページネーション --}}

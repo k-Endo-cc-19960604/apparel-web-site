@@ -37,6 +37,21 @@ class ProductController extends Controller
             }
         }
 
+        // ソート
+        switch($request->sort){
+            case 'price_asc':
+                $query->orderBy('price','asc');
+                break;
+            case  'price_desc':
+                $query->orderBy('price','desc') ;
+                break;
+            case 'new':
+            default:
+            $query->orderBy('created_at','desc')  ;
+            break;      
+        }
+      
+
         // ページネーション
         $products = $query->paginate(10);
 
