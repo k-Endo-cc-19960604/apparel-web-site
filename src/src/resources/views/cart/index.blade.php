@@ -7,7 +7,7 @@
 </head>    
 <body class="bg-gray-100">
     
-　<div class="max-w-5xl mx-auto p-6 bg-white mt-10 rounded shadow">
+<div class="max-w-5xl mx-auto p-6 bg-white mt-10 rounded shadow">
     <h1 class="text-2xl font-bold mb-6">ショッピングカート</h1>
 
     @if(empty($cart))
@@ -57,20 +57,27 @@
         <div class="mt-6 text-right">
           <p class="text-xl font-bold"> 合計：¥{{ number_format($total)}}</p>  
         </div>  
-     {{-- ボタンエリア --}}
-<div class="mt-6 text-right space-y-4">
-    <a href="#"
-       class="inline-block px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700">
-        購入に進む
-    </a>
+    {{-- ボタンエリア --}}
+<div class="mt-6 flex justify-end gap-4">
 
-    <a href="{{ route('products.index') }}"
-       class="inline-block px-6 py-3 bg-gray-500 text-white rounded hover:bg-gray-600">
-        商品一覧へ戻る
-    </a>
+    {{-- 商品一覧へ戻る --}}
+    <form action="{{ route('products.index') }}" method="GET">
+        <button type="submit"
+            class="px-6 py-3 bg-gray-500 text-white rounded hover:bg-gray-600">
+            商品一覧へ戻る
+        </button>
+    </form>
+
+    {{-- 購入に進む --}}
+    <form action="{{ route('order.confirm') }}" method="POST">
+        @csrf
+        <button type="submit"
+            class="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700">
+            購入に進む
+        </button>
+    </form>
+</div>
 </div>
 @endif
-</div>
-
 </body>
 </html>               

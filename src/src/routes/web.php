@@ -109,3 +109,14 @@ Route::post('/cart/add/{product}',[CartController::class,'add'])->name('cart.add
 Route::post('/cart/update/{product}',[CartController::class,'update'])->name('cart.update');
 Route::post('/cart/remove/{product}',[CartController::class,'remove'])->name('cart.remove');
 
+
+// 注文確認画面
+Route::post('/order/confirm',[OrdersController::class,'confirm'])
+->middleware('auth')
+->name('order.confirm');
+
+// 注文確定処理
+Route::post('/order/store',[OrdersController::class,'store'])
+->middleware('auth')
+->name('order.store');
+
