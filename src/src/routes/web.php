@@ -19,6 +19,8 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\FavoriteController;
+
 
 
 /*
@@ -119,4 +121,10 @@ Route::post('/order/confirm',[OrdersController::class,'confirm'])
 Route::post('/order/store',[OrdersController::class,'store'])
 ->middleware('auth')
 ->name('order.store');
+
+// お気に入り登録処理
+Route::post('/favorites/{product}', [FavoriteController::class, 'toggle'])
+->middleware('auth')
+->name('favorites.toggle');
+  
 

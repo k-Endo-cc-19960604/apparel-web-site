@@ -5,58 +5,47 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
     public function index(Request $request)
-    {
-        // カテゴリ一覧（セレクトボックス用）
-        $categories = Category::all();
+{
+    $categories = Category::all();
+    $query = Product::query();
 
-        // 商品一覧クエリ
-        $query = Product::query();
-
-        // キーワード検索
-        if ($request->filled('keyword')) {
-            $query->where('name', 'like', '%' . $request->keyword . '%');
-        }
-
-        // カテゴリ検索
-        if ($request->filled('category')) {
-            $query->where('category', $request->category);
-        }
-
-        // 性別検索
-        if ($request->filled('gender')) {
-            if ($request->gender === 'mens') {
-                $query->where('gender', 'mens');
-            } elseif ($request->gender === 'ladies') {
-                $query->where('image_path', 'images/gender/ladies/woman_onepiece.jpg');
-            } elseif ($request->gender === 'kids') {
-                $query->where('image_path', 'images/gender/kids/kids_tshirt.jpg');
-            }
-        }
-
-        // ソート
-        switch($request->sort){
-            case 'price_asc':
-                $query->orderBy('price','asc');
-                break;
-            case  'price_desc':
-                $query->orderBy('price','desc') ;
-                break;
-            case 'new':
-            default:
-            $query->orderBy('created_at','desc')  ;
-            break;      
-        }
-      
-
-        // ページネーション
-        $products = $query->paginate(10);
-
-        return view('products.index', compact('products', 'categories'));
+    if ($request->filled('keyword')) {
+        $query->where('name', 'like', '%' . $request->keyword . '%');
     }
+
+    if ($request->filled('category')) {
+        $query->where('category', $request->category);
+    }
+
+    if ($request->filled('gender')) {
+        $query->where('gender', $request->gender);
+    }
+
+    switch($request->sort){
+        case 'price_asc':
+            $query->orderBy('price','asc');
+            break;
+        case 'price_desc':
+            $query->orderBy('price','desc');
+            break;
+        default:
+            $query->orderBy('created_at','desc');
+            break;
+    }
+
+    $products = $query->paginate(10);
+
+    $favoriteIds = Auth::check()
+        ? Auth::user()->favorites()->pluck('products.id')->toArray()
+        : [];
+
+    return view('products.index', compact('products', 'categories','favoriteIds'));
+}
 
     public function show(Product $product)
     {

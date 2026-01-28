@@ -65,7 +65,6 @@
 
     <br>
     <a href="{{ route('top') }}"class="inline-block bg-black text-white px-4 py-2 rounded hover:bg-gray-800">トップページへ戻る</a>
-    <a href="#" class="inline-block bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">購入へ進む</a>
 </div>
 </body>
 </html>

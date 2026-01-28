@@ -74,6 +74,19 @@
             <p class="text-gray-500 text-center">在庫なし</p>
         @endif
 
+        {{-- お気に入りボタン --}}
+        @auth 
+        <form method="POST" action="{{ route('favorites.toggle', $product) }}">
+          @csrf
+        <button type="submit" class="text-2xl mb-1"> 
+          @if(in_array($product->id,$favoriteIds))
+            💛
+          @else 
+             ♡
+          @endif
+        </button>
+        </form>
+        @endauth
         {{-- カート追加ボタン --}}
         @if ($product->stock_quantity > 0)
         <form method="POST" action="{{route('cart.add',$product) }}" class="mt-2">
