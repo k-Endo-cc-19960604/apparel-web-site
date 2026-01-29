@@ -75,18 +75,15 @@
         @endif
 
         {{-- お気に入りボタン --}}
-        @auth 
-        <form method="POST" action="{{ route('favorites.toggle', $product) }}">
-          @csrf
-        <button type="submit" class="text-2xl mb-1"> 
+        @auth
+        <button class="favorite-btn text-2xl mb-1" data-id="{{$product->id}}">
           @if(in_array($product->id,$favoriteIds))
-            💛
+             💛
           @else 
-             ♡
+              ♡ 
           @endif
         </button>
-        </form>
-        @endauth
+        @endauth      
         {{-- カート追加ボタン --}}
         @if ($product->stock_quantity > 0)
         <form method="POST" action="{{route('cart.add',$product) }}" class="mt-2">
@@ -117,6 +114,34 @@
 <br>
 <button type="button" onclick="location.href='/'"
  class="px-6 py-2 bg-gray-800 text-white rounded hover:bg-black transition">トップページへ戻る</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.favorite-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const productId = this.dataset.id;
+            const btn = this;
+
+            fetch(`/favorites/${productId}/toggle`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json',
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'added') {
+                    btn.textContent = '💛';
+                } else {
+                    btn.textContent = '♡';
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    });
+});
+</script>
 
 </body>
 </html> 

@@ -7,20 +7,21 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    public function toggle(product $product)
+    public function toggle(Product $product)
     {
-        $user=Auth::user();
+        $user=auth()->user();
 
-          if ($user->favorites()->where('product_id', $product->id)->exists()) {
-              
-             $user->favorites()->detach($product->id);
-            
-        } else {
+        if($user->favorites()->where('product_id',$product->id)->exists()){
+           $user->favorites()->detach($product->id);
+           $status='removed';
+        }else{
             $user->favorites()->attach($product->id);
+            $status='added';
         }
-        
-        return back();
-        
+        return response()->json([
+            'status'=>$status,
+            'product_id'=>$product->id
+        ]);
     }
 }
  
