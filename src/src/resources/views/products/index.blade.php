@@ -116,32 +116,40 @@
  class="px-6 py-2 bg-gray-800 text-white rounded hover:bg-black transition">トップページへ戻る</button>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.favorite-btn').forEach(button => {
-        button.addEventListener('click', function () {
-            const productId = this.dataset.id;
-            const btn = this;
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.favorite-btn');
+    if (!btn) return; // ボタン以外クリックなら無視
 
-            fetch(`/favorites/${productId}/toggle`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Accept': 'application/json',
-                }
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === 'added') {
-                    btn.textContent = '💛';
-                } else {
-                    btn.textContent = '♡';
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        });
+    const productId = btn.dataset.id;
+    const wasFavorite = btn.textContent.trim() === '💛';
+
+    // 先に見た目変更（爆速）
+    btn.textContent = wasFavorite ? '♡' : '💛';
+
+    fetch(`/favorites/${productId}/toggle`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Accept': 'application/json',
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === 'added') {
+            btn.textContent = '💛';
+        } else if (data.status === 'removed') {
+            btn.textContent = '♡';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        // 失敗したら元に戻す
+        btn.textContent = wasFavorite ? '💛' : '♡';
+        alert('通信エラー');
     });
 });
 </script>
+
 
 </body>
 </html> 
